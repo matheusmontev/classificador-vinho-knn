@@ -4,7 +4,11 @@ Projeto final de Mineração de Dados. O site vai receber as medidas de um vinho
 
 ## Situação
 
-Em desenvolvimento. Pronto até agora: exploração dos dados (passo 1, em `treino.ipynb`).
+Em desenvolvimento. Prontos: análise exploratória (`analise_exploratoria.ipynb`) e modelo treinado, avaliado e salvo (`treino.ipynb`). Site criado (`app.py`); falta publicar.
+
+## Modelo
+
+KNN (K=12, distância euclidiana, voto por distância). Classes: baixa (nota até 5), média (6) e alta (7 ou mais). Acurácia no teste: **60,3%** (resposta fixa na classe mais comum: 47,1%).
 
 ## Dados
 
@@ -14,10 +18,25 @@ Cortez, P., Cerdeira, A., Almeida, F., Matos, T. e Reis, J. (2009). Licença CC 
 ## Como rodar
 
 ```bash
-pip install pandas matplotlib notebook
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Para abrir os notebooks:
+
+```bash
+pip install notebook
 jupyter notebook treino.ipynb
 ```
 
+## Arquivos
+
+- `app.py`: tela do site (Streamlit).
+- `vinho.py`: campos, validação das entradas e previsão.
+- `treino.ipynb`: preparação, treino, avaliação e salvamento do modelo.
+- `analise_exploratoria.ipynb`: análise exploratória.
+- `modelo/modelo_vinho.joblib`: modelo salvo, carregado pelo site.
+
 ## Uso de IA
 
-Claude Code (Anthropic): planejamento, indicação de cursos, verificação, envio de commits, atualização do README e apoio no código da análise dos dados.
+Claude Code (Anthropic): planejamento, indicação de cursos, verificação, envio de commits, atualização do README e apoio no código da análise dos dados do treino do modelo e do site.
