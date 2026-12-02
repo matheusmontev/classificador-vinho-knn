@@ -15,6 +15,10 @@ KNN (K=12, distância euclidiana, voto por distância). Classes: baixa (nota at�
 [Wine Quality, UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/186/wine+quality), arquivo de vinhos tintos (`dados/winequality-red.csv`).
 Cortez, P., Cerdeira, A., Almeida, F., Matos, T. e Reis, J. (2009). Licença CC BY 4.0.
 
+## Relatório
+
+Relatório técnico do projeto (objetivo, análise exploratória, decisões do modelo, resultados e divisão de tarefas): [`docs/relatorio.pdf`](docs/relatorio.pdf) ou [`docs/relatorio.docx`](docs/relatorio.docx).
+
 ## Como rodar
 
 ```bash
@@ -36,6 +40,8 @@ jupyter notebook treino.ipynb
 - `treino.ipynb`: preparação, treino, avaliação e salvamento do modelo.
 - `analise_exploratoria.ipynb`: análise exploratória.
 - `modelo/modelo_vinho.joblib`: modelo salvo, carregado pelo site.
+- `docs/relatorio.pdf` e `docs/relatorio.docx`: relatório técnico.
+- `docs/apresentacao.pdf`: slides da apresentação.
 
 ## Uso de IA
 
