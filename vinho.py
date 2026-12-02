@@ -50,8 +50,7 @@ def validar(valores, pacote):
     for coluna, nome, unidade, _, minimo, maximo, *_ in CAMPOS:
         v = valores.get(coluna)
         if v is None:
-            linha[coluna] = float("nan")
-            avisos.append(f"**{nome}** ficou vazio: usamos a mediana dos vinhos de treino ({medianas[coluna]:g}).")
+            linha[coluna] = float("nan")  # o modelo preenche com a mediana do treino
             continue
         try:
             v = float(v)
@@ -97,3 +96,49 @@ def prever(pacote, linha):
     vizinhos = treino.iloc[posicoes[0]].copy()
     vizinhos.insert(0, "distância", distancias[0])
     return classe, pesos, vizinhos
+
+
+def campos_vazios(valores):
+    """Nomes dos campos que o usuário deixou vazios."""
+    return [nome for coluna, nome, *_ in CAMPOS if valores.get(coluna) is None]
+
+
+def nivel_confianca(pacote, pesos):
+    """Nível de confiança pelo maior peso da votação, com a taxa de acerto medida na validação."""
+    maior = max(pesos.values())
+    indice = sum(maior >= corte for corte in pacote["cortes_confianca"])
+    return pacote["confianca"][indice]
+
+
+def medidas_que_mais_separam(treino, colunas, quantidade=4):
+    """Medidas cujos valores típicos (medianas) mais mudam entre as classes, em desvios padrão."""
+    medianas = treino.groupby("classe")[colunas].median()
+    separacao = (medianas.max() - medianas.min()) / treino[colunas].std()
+    return list(separacao.sort_values(ascending=False).index[:quantidade])
+
+
+def explicar(pacote, valores, classe_prevista):
+    """Para as medidas que mais separam as classes, diz de qual classe o valor informado é mais típico.
+
+    É uma comparação descritiva com as medianas de cada classe. O KNN decide pelos vizinhos,
+    não por regras de cada medida.
+    """
+    treino, colunas = pacote["treino"], pacote["colunas"]
+    medianas = treino.groupby("classe")[colunas].median()
+    desvio = treino[colunas].std()
+    unidades = {c[0]: c[2] for c in CAMPOS}
+    itens = []
+    for coluna in medidas_que_mais_separam(treino, colunas):
+        v = valores.get(coluna)
+        if v is None:
+            continue  # campo vazio: não há valor do usuário para comparar
+        distancia = ((medianas[coluna] - float(v)).abs() / desvio[coluna]).reindex(CLASSES)
+        parecida = distancia.idxmin()
+        itens.append({
+            "medida": NOMES[coluna],
+            "valor": f"{float(v):g}".replace(".", ",") + (f" {unidades[coluna]}" if unidades[coluna] else ""),
+            "classe_parecida": parecida,
+            "combina": parecida == classe_prevista,
+            "tipico_prevista": f"{medianas.loc[classe_prevista, coluna]:.3g}".replace(".", ","),
+        })
+    return itens
