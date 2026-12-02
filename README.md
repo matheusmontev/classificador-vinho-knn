@@ -1,10 +1,12 @@
 # Classificador de qualidade de vinho (KNN)
 
-Projeto final de Mineração de Dados. O site vai receber as medidas de um vinho tinto e mostrar a qualidade (baixa, média ou alta), os K vinhos mais parecidos e a acurácia do modelo.
+Projeto final de Mineração de Dados. O site recebe as medidas de um vinho tinto e mostra a qualidade (baixa, média ou alta), os K vinhos mais parecidos e a acurácia do modelo.
 
 ## Situação
 
-Em desenvolvimento. Prontos: análise exploratória (`analise_exploratoria.ipynb`) e modelo treinado, avaliado e salvo (`treino.ipynb`). Site criado (`app.py`); falta publicar.
+Concluído. Análise exploratória (`analise_exploratoria.ipynb`), modelo treinado, avaliado e salvo (`treino.ipynb`), site (`app.py`) publicado no Streamlit Community Cloud, relatório técnico e slides da apresentação.
+
+**Site:** https://classificador-vinho-knn-pk2eebzkanxmt3hp7yyj9z.streamlit.app/
 
 ## Modelo
 
